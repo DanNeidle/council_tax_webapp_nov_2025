@@ -21,6 +21,10 @@ body{
   padding:20px;
 }
 
+body.hide-header-on-embed #app-header{
+  display:none;
+}
+
 .container{
   max-width:1100px;
   margin:20px auto;
@@ -68,6 +72,61 @@ h2{color:var(--primary-blue);margin:0 0 16px 0; font-size: 1.5rem;}
 
 .control-group.hidden{visibility:hidden;opacity:0;width:0;pointer-events:none;transition:opacity .3s}
 .control-group strong{display:block;margin-bottom:8px;color:var(--dark-gray)}
+#controls .control-group > label{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+  color:var(--dark-gray);
+}
+.split-control{
+  display:flex;
+  align-items:center;
+}
+
+input[type="checkbox"]{
+  appearance:none;
+  -webkit-appearance:none;
+  width:20px;
+  height:20px;
+  border:2px solid var(--medium-gray);
+  border-radius:6px;
+  background:#fff;
+  position:relative;
+  cursor:pointer;
+  transition:background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+input[type="checkbox"]::after{
+  content:"";
+  position:absolute;
+  width:6px;
+  height:12px;
+  border-right:2px solid #fff;
+  border-bottom:2px solid #fff;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -60%) rotate(45deg) scale(0);
+  transform-origin:center;
+  transition:transform .2s ease;
+}
+input[type="checkbox"]:checked{
+  background:var(--primary-blue);
+  border-color:var(--primary-blue);
+  box-shadow:0 0 0 2px rgba(17,51,175,0.15);
+}
+input[type="checkbox"]:checked::after{
+  transform:translate(-50%, -60%) rotate(45deg) scale(1);
+}
+input[type="checkbox"]:hover{
+  border-color:var(--primary-blue);
+}
+input[type="checkbox"]:focus-visible{
+  outline:2px solid rgba(17,51,175,0.5);
+  outline-offset:2px;
+}
 
 /* Layout for impact box controls */
 .impact-controls {
@@ -89,11 +148,12 @@ h2{color:var(--primary-blue);margin:0 0 16px 0; font-size: 1.5rem;}
   color: var(--dark-gray);
   cursor: pointer;
   white-space: nowrap; /* Keep checkbox and label on one line */
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
 }
 .second-home-toggle input {
-  margin-right: 6px;
-  transform: scale(1.1);
-  accent-color: var(--primary-blue);
+  margin-right: 0;
 }
 
 .local-authority-selector select {
@@ -119,31 +179,25 @@ h2{color:var(--primary-blue);margin:0 0 16px 0; font-size: 1.5rem;}
 .toggle-switch input{display:none}
 .toggle-switch label{
   padding:8px 12px;border-radius:16px;font-weight:600;cursor:pointer;
-  flex:1 1 220px;min-width:120px;text-align:center;white-space:normal;word-break:break-word
+  flex:1 1 220px;min-width:120px;text-align:center;white-space:normal;word-break:break-word;
+  color:var(--dark-gray);
 }
 .toggle-switch input:checked+label{background:var(--primary-blue);color:#fff}
 
-@media (min-width: 768px) {
-  #h-band-tax-type-control {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 12px;
-  }
-  #h-band-tax-type-control strong {
-    margin-bottom: 0;
-  }
-  #h-band-tax-type-control .toggle-switch {
-    flex: 0 1 auto;
-    max-width: 380px;
-    flex-wrap: nowrap;
-  }
-  #h-band-tax-type-control .toggle-switch label {
-    flex: 0 1 auto;
-    min-width: 0;
-    white-space: nowrap;
-    padding:8px 10px;
-  }
+#h-band-tax-type-control{
+  display:flex;
+  align-items:center;
+  margin-left:12px;
+}
+#h-band-tax-type-control .toggle-switch{
+  flex-wrap:nowrap;
+  gap:8px;
+}
+#h-band-tax-type-control .toggle-switch label{
+  flex:0 1 auto;
+  min-width:0;
+  white-space:nowrap;
+  padding:8px 14px;
 }
 
 /* Band boundary slider */
@@ -197,8 +251,12 @@ table{width:100%;border-collapse:collapse;table-layout:auto}
 th,td{padding:12px 10px;border-bottom:1px solid var(--medium-gray);vertical-align:middle;white-space:nowrap}
 th{background:var(--primary-blue);color:#fff} /* Default for policy table */
 .band-name{font-weight:700}
+.bands-table th:nth-child(4),
+.bands-table td:nth-child(4),
 .bands-table th:nth-child(5),
-.bands-table td:nth-child(5){text-align:right}
+.bands-table td:nth-child(5),
+.bands-table th:nth-child(6),
+.bands-table td:nth-child(6){text-align:right}
 
 /* Distinct styling for impact table */
 .impact-table th {
@@ -327,6 +385,25 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;background:var(--prim
   .impact-table th,
   .impact-table td {
     text-align: center;
+  }
+  #controls{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  #h-band-tax-type-control{
+    margin-left:0;
+  }
+}
+
+@media (min-width: 900px){
+  #controls{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  #controls .control-group{
+    margin-top:0;
   }
 }
 

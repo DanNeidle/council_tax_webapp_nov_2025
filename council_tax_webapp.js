@@ -11,6 +11,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     const MAX_PRICE = 210000000;
     const SLIDER_MAX = 20000000;
 
+    // Detect embedding on taxpolicy.org.uk and hide header when embedded there
+    (() => {
+        const isEmbedded = window.self !== window.top;
+        let referrerHost = "";
+        if (document.referrer) {
+            try {
+                referrerHost = new URL(document.referrer).hostname;
+            } catch (error) {
+                referrerHost = "";
+            }
+        }
+        const isTaxpolicyReferrer =
+            referrerHost === "taxpolicy.org.uk" ||
+            referrerHost.endsWith(".taxpolicy.org.uk");
+        if (isEmbedded && isTaxpolicyReferrer) {
+            document.body.classList.add("hide-header-on-embed");
+        }
+    })();
+
     const bandHBreakdown = {
         standard: 125000,
         single: 16000,
@@ -219,6 +238,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // --- Policy Table Refs ---
         bandsG: {
             props: document.getElementById("g-props"),
+            average: document.getElementById("g-average"),
             newRevenue: document.getElementById("g-new-revenue"),
             slider: document.querySelector('.rate-slider[data-band="g"]'),
             rateVal: document.getElementById("g-rate-val"),
@@ -227,6 +247,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         bandsHTotal: {
             row: document.querySelector('.bands-table .h-total-row'),
             props: document.getElementById("h-total-props"),
+            average: document.getElementById("h-total-average"),
             newRevenue: document.getElementById("h-total-new-revenue"),
             slider: document.querySelector('.rate-slider[data-band="h_total"]'),
             rateVal: document.getElementById("h-total-rate-val"),
@@ -238,6 +259,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             );
             return {
                 props: document.getElementById(`h${i + 1}-props`),
+                average: document.getElementById(`h${i + 1}-average`),
                 newRevenue: document.getElementById(`h${i + 1}-new-revenue`),
                 slider: slider,
                 rateVal: slider.parentElement.querySelector(".rate-val"),
@@ -423,6 +445,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                 band.newRevenue.removeAttribute("title");
                 band.newRevenue.dataset.properties = roundedProps.toLocaleString();
                 yieldTooltip.attach(band.newRevenue);
+                if (band.average) {
+                    const averageIncrease = propertyCount > 0
+                        ? bandRevenue / propertyCount
+                        : 0;
+                    band.average.textContent = formatToCurrency(averageIncrease);
+                }
             }
         } else {
             // --- H-Total Revenue ---
@@ -437,6 +465,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             dom.bandsHTotal.newRevenue.removeAttribute("title");
             dom.bandsHTotal.newRevenue.dataset.properties = propertyCount.toLocaleString();
             yieldTooltip.attach(dom.bandsHTotal.newRevenue);
+            if (dom.bandsHTotal.average) {
+                const averageIncrease = propertyCount > 0
+                    ? totalHRevenue / propertyCount
+                    : 0;
+                dom.bandsHTotal.average.textContent = formatToCurrency(averageIncrease);
+            }
         }
 
         // --- Band G Revenue ---
@@ -450,6 +484,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         dom.bandsG.newRevenue.removeAttribute("title");
         dom.bandsG.newRevenue.dataset.properties = TOTAL_BAND_G_PROPERTIES.toLocaleString();
         yieldTooltip.attach(dom.bandsG.newRevenue);
+        if (dom.bandsG.average) {
+            const averageIncrease = TOTAL_BAND_G_PROPERTIES > 0
+                ? bandGRevenue / TOTAL_BAND_G_PROPERTIES
+                : 0;
+            dom.bandsG.average.textContent = formatToCurrency(averageIncrease);
+        }
         
         // --- Total Revenue Banner ---
         const totalRevenue = bandGRevenue + totalHRevenue;

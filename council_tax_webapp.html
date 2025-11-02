@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="council_tax_webapp.css" />
 </head>
 <body>
-  <div class="container"> <header>
+  <div class="container"> <header id="app-header">
       <a href="https://taxpolicy.org.uk/council-tax-expensive-homes-not-so-rich/" target="_blank" rel="noopener noreferrer" class="logo-link">
         <img src="tpal_logo_standard.jpg" alt="Tax Policy Associates Ltd" class="logo-img"
              onerror="this.onerror=null;this.src='https://placehold.co/200x50/1133AF/FFFFFF?text=TPA+Logo';">
@@ -35,7 +35,8 @@
                 <span class="label-desktop">Multiplier (vs current)</span>
                 <span class="label-mobile">Multiplier</span>
               </th>
-              <th class="hide-mobile">Number of properties</th>
+              <th class="hide-mobile">Homes</th>
+              <th class="hide-mobile">Average increase</th>
               <th id="revenue-header">
                 <span class="label-desktop">New revenue</span>
                 <span class="label-mobile">Yield</span>
@@ -51,6 +52,7 @@
                 <input type="range" class="rate-slider" data-band="g" min="1.0" max="10.0" value="1.0" step="0.25">
               </td>
               <td id="g-props" class="hide-mobile"></td> 
+              <td id="g-average" class="hide-mobile"></td>
               <td id="g-new-revenue"></td>
             </tr>
 
@@ -62,6 +64,7 @@
                 <input type="range" class="rate-slider" data-band="h_total" min="1.0" max="10.0" value="1.0" step="0.25">
               </td>
               <td id="h-total-props" class="hide-mobile"></td> 
+              <td id="h-total-average" class="hide-mobile"></td>
               <td id="h-total-new-revenue"></td>
             </tr>
 
@@ -73,6 +76,7 @@
                 <input type="range" class="rate-slider" data-band="0" min="1.0" max="10.0" value="1.0" step="0.25">
               </td>
               <td id="h1-props" class="hide-mobile"></td> 
+              <td id="h1-average" class="hide-mobile"></td>
               <td id="h1-new-revenue"></td>
             </tr>
 
@@ -84,6 +88,7 @@
                 <input type="range" class="rate-slider" data-band="1" min="1.0" max="10.0" value="1.0" step="0.25">
               </td>
               <td id="h2-props" class="hide-mobile"></td> 
+              <td id="h2-average" class="hide-mobile"></td>
               <td id="h2-new-revenue"></td>
             </tr>
 
@@ -95,6 +100,7 @@
                 <input type="range" class="rate-slider" data-band="2" min="1.0" max="10.0" value="1.0" step="0.25">
               </td>
               <td id="h3-props" class="hide-mobile"></td> 
+              <td id="h3-average" class="hide-mobile"></td>
               <td id="h3-new-revenue"></td>
             </tr>
 
@@ -106,6 +112,7 @@
                 <input type="range" class="rate-slider" data-band="3" min="1.0" max="10.0" value="1.0" step="0.25">
               </td>
               <td id="h4-props" class="hide-mobile"></td> 
+              <td id="h4-average" class="hide-mobile"></td>
               <td id="h4-new-revenue"></td>
             </tr>
           </tbody>
@@ -113,21 +120,18 @@
       </div>
 
       <div id="controls">
-          <div class="control-group">
-            <div style="padding-top: 8px;">
-              <label>
-                <input type="checkbox" id="split-h-bands-toggle" style="margin-right: 6px;">Split Band H into new bands
-              </label>
-            </div>
+          <div class="control-group split-control">
+            <label>
+              <input type="checkbox" id="split-h-bands-toggle">Split Band H into new bands
+            </label>
           </div>
 
           <div id="h-band-tax-type-control" class="control-group">
-            <strong>Tax type (for new bands H1 to H4)</strong>
-            <div class="toggle-switch">
+            <div class="toggle-switch" role="radiogroup" aria-label="New Band H tax type">
               <input type="radio" id="mode-multiplier" name="mode" value="multiplier" checked />
-              <label for="mode-multiplier">Multiplier</label>
+              <label for="mode-multiplier">New Band H multiplier</label>
               <input type="radio" id="mode-percentage" name="mode" value="percentage" />
-              <label for="mode-percentage">% of property value in band</label>
+              <label for="mode-percentage">New Band H % tax</label>
             </div>
           </div>
 
